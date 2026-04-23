@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alican Travel | Redefining Global Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        :root { --gold: #C5A059; --dark: #030506; --card-bg: #0D1113; --text: #f4f4f4; --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { background: var(--dark); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden; line-height: 1.6; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        /* PRELOADER ANIMATION */
+        .page { display: none; animation: pageIn 1s forwards; }
+        .page.active { display: block; }
+        @keyframes pageIn { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+
+        /* STATUS BAR (7/24) */
+        .status-bar { 
+            background: var(--gold); color: #000; padding: 12px 8%; 
+            display: flex; justify-content: space-between; font-weight: 800; font-size: 11px;
+            letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky; top: 0; width: 100%; z-index: 1000;
+            padding: 20px 8%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(3, 5, 6, 0.98); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 26px; color: var(--gold); text-decoration: none; letter-spacing: 4px; font-weight: 700; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text); font-size: 11px; font-weight: 700; 
+            text-transform: uppercase; letter-spacing: 2px; transition: var(--transition);
+            cursor: pointer; position: relative;
+        }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--gold); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* HERO SECTION */
+        .hero {
+            height: 85vh; width: 100%; position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+        }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 7vw, 90px); font-weight: 900; margin-bottom: 20px; letter-spacing: -2px; line-height: 1.1; }
+        .hero-content p { color: var(--gold); font-size: 13px; letter-spacing: 8px; text-transform: uppercase; font-weight: 200; }
+        .scroll-indicator { position: absolute; bottom: 30px; animation: bounce 2s infinite; color: var(--gold); cursor: pointer; opacity: 0.7; }
+
+        /* SECTION STYLING */
+        .section { padding: 100px 8%; }
+        .section-header { margin-bottom: 70px; }
+        .section-header span { color: var(--gold); font-size: 12px; letter-spacing: 5px; text-transform: uppercase; font-weight: 700; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 50px; margin-top: 10px; font-weight: 700; color: #fff; }
+
+        /* TOUR CARDS */
+        .tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 40px; }
+        .tour-card { 
+            background: var(--card-bg); border-radius: 4px; overflow: hidden; 
+            position: relative; border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition); cursor: pointer;
+        }
+        .tour-card:hover { transform: translateY(-12px); border-color: var(--gold); box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+        .tour-card img { width: 100%; height: 500px; object-fit: cover; transition: 1.5s; filter: brightness(85%); }
+        .tour-card:hover img { transform: scale(1.08); filter: brightness(45%); }
+        
+        .tour-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0.8) 40%, transparent);
+        }
+        .tour-overlay h3 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 12px; color: #fff; }
+        .tour-price { color: var(--gold); font-weight: 800; font-size: 19px; }
+        .tour-details { max-height: 0; overflow: hidden; transition: 0.6s; font-size: 13px; color: #ccc; line-height: 1.7; }
+        .tour-card:hover .tour-details { max-height: 200px; margin-top: 18px; }
+
+        /* ABOUT PAGE SPECIAL */
+        .about-flex { display: flex; gap: 80px; align-items: center; flex-wrap: wrap; }
+        .about-img-frame { position: relative; flex: 1; min-width: 350px; }
+        .about-img-frame img { width: 100%; height: 550px; object-fit: cover; border: 1px solid var(--gold); padding: 12px; border-radius: 2px; }
+        .about-info { flex: 1.2; min-width: 350px; }
+        .about-info p { font-size: 17px; color: #b0b0b0; margin-bottom: 25px; line-height: 1.9; font-weight: 300; text-align: justify; }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; flex-wrap: wrap; }
+        .contact-method { margin-bottom: 35px; }
+        .contact-method h4 { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; font-size: 12px; }
+        .contact-method p { font-size: 22px; font-family: 'Playfair Display', serif; color: #fff; }
+
+        footer { padding: 80px 8%; border-top: 1px solid rgba(197, 160, 89, 0.1); text-align: center; background: #000; }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-8px);} 60% {transform: translateY(-4px);} }
+        @media (max-width: 768px) { .nav-links { display: none; } .hero-content h1 { font-size: 45px; } .about-flex, .contact-grid { flex-direction: column; gap: 40px; } }
+    </style>
+</head>
+<body>
+
+    <div class="status-bar">
+        <span><i class="fas fa-bolt"></i> 7/24 OPERATİV XİDMƏT</span>
+        <span>ALICAN TRAVEL EXCLUSIVE</span>
+        <span><i class="fas fa-phone"></i> +994 77 722 60 00</span>
+    </div>
+
+    <nav>
+        <a href="#" class="logo" onclick="showPage('home')">ALICAN TRAVEL</a>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Kəşf Et</a>
+            <a onclick="showPage('daxili')">Daxili Turlar</a>
+            <a onclick="showPage('xarici')">Xarici Turlar</a>
+            <a onclick="showPage('about')">Haqqımızda</a>
+            <a onclick="showPage('contact')">Əlaqə</a>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <p>The Art of Luxury Travel</p>
+                <h1>Zirvədəki Seçiminiz</h1>
+            </div>
+            <div class="scroll-indicator" onclick="showPage('daxili')">
+                <i class="fas fa-chevron-down fa-2x"></i>
+            </div>
+        </section>
+    </div>
+
+    <div id="daxili" class="page">
+        <section class="section">
+            <div class="section-header">
+                <span>Yerli Mirvarilər</span>
+                <h2>Azərbaycanın Ruhuna Səyahət</h2>
+            </div>
+            <div class="tour-grid">
+                <div class="tour-card">
+                    <img src="https://passagehotel.az/uploads/93d85-13744158_650455368445563_708669656_n.jpg" alt="Quba, Laza">
+                    <div class="tour-overlay">
+                        <h3>Quba - Qusar - Laza</h3>
+                        <span class="tour-price">30 - 45 AZN</span>
+                        <div class="tour-details">
+                            <p>Hər Bazar günü | 06:30 Çıxış | Sığorta və Bələdçi daxil. Badamlı binası qarşısından start.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://manera.az/uploads/posts/2019-07/1562677390_foto-1.jpg" alt="Şəki Xan Sarayı">
+                    <div class="tour-overlay">
+                        <h3>Şəki - Zaqatala - Balakən</h3>
+                        <span class="tour-price">95 AZN</span>
+                        <div class="tour-details">
+                            <p>2 Günlük Premium Tur. Marxal Resort-da gecələmə və Xan Sarayı ziyarəti.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?auto=format&fit=crop&w=800&q=80" alt="Lahıc, İsmayıllı">
+                    <div class="tour-overlay">
+                        <h3>İsmayıllı - Lahıc - Qəbələ</h3>
+                        <span class="tour-price">40 AZN</span>
+                        <div class="tour-details">
+                            <p>Qədim misgərlik emalatxanaları və Nohur gölündə lüks istirahət.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSACgHt4HmnufFzv-QCYQ71GmoQoXqK9MBDUg&s" alt="Göygöl, Maralgöl">
+                    <div class="tour-overlay">
+                        <h3>Gəncə - Göygöl - Maralgöl</h3>
+                        <span class="tour-price">55 AZN</span>
+                        <div class="tour-details">
+                            <p>Təbiətin qəlbinə, büllur göllərə eksklüziv səfər.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="xarici" class="page">
+        <section class="section">
+            <div class="section-header">
+                <span>Qlobal Marşrutlar</span>
+                <h2>Dünyanın Premium Nöqtələri</h2>
+            </div>
+            <div class="tour-grid">
+                <div class="tour-card">
+                    <img src="https://images.trvl-media.com/place/4671/13dda34a-5e2d-4ab5-b751-ea8f80bab9fa.jpg" alt="Antalya Alanya Coast">
+                    <div class="tour-overlay">
+                        <h3>Antalya & Alanya</h3>
+                        <span class="tour-price">449 USD-dən</span>
+                        <div class="tour-details">
+                            <p>5* Ultra All Inclusive otellər. Birbaşa uçuş və VIP transfer daxildir.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.stockcake.com/public/3/f/9/3f950d72-b4aa-43d6-a9aa-51fe0133e254_large/sunset-over-dubai-stockcake.jpg" alt="Dubai City">
+                    <div class="tour-overlay">
+                        <h3>Dubay - BƏƏ</h3>
+                        <span class="tour-price">399 USD-dən</span>
+                        <div class="tour-details">
+                            <p>Vizasız istirahət. Burj Khalifa mənzərəli 5* otellərdə yerləşmə.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80" alt="Istanbul Bosfor">
+                    <div class="tour-overlay">
+                        <h3>İstanbul - Alaçatı</h3>
+                        <span class="tour-price">379 USD-dən</span>
+                        <div class="tour-details">
+                            <p>Egey dənizinin ruhu. Butik otellər və professional bələdçi dəstəyi.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tour-card">
+                    <img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=800&q=80" alt="Moscow Red Square">
+                    <div class="tour-overlay">
+                        <h3>Moskva & Sankt-Peterburq</h3>
+                        <span class="tour-price">599 USD-dən</span>
+                        <div class="tour-details">
+                            <p>Ağ gecələr və tarixi ekskursiyalar. Vizasız və sürətli təşkilatçılıq.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="about" class="page">
+        <section class="section">
+            <div class="about-flex">
+                <div class="about-img-frame">
+                    <img src="https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=800&q=80" alt="Luxury Travel Agency Office">
+                </div>
+                <div class="about-info">
+                    <div class="section-header">
+                        <span>Vizyonumuz</span>
+                        <h2>Alican Travel</h2>
+                    </div>
+                    <p>Alican Travel beynəlxalq səyahətlərin yüksək standartlarla təşkili sahəsində fəaliyyət göstərən müasir turizm şirkətidir. Biz hər bir müştəriyə fərdi yanaşaraq, onların gözləntilərinə uyğun eksklüziv səyahət təcrübəsi yaradırıq.</p>
+                    <p>Xidmətlərimizə aviabiletlərin təşkili, seçilmiş otellərdə yerləşmə, viza dəstəyi, transfer və tam fərdiləşdirilmiş tur planlaması daxildir. Hər detal incəliklə düşünülür.</p>
+                    <p style="color:var(--gold); font-weight:700; margin-top:10px;">Direktor: Əliabbas Quliyev</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="contact" class="page">
+        <section class="section">
+            <div class="section-header" style="text-align: center;">
+                <span>Bizimlə Əlaqə</span>
+                <h2>Hər Detal Üçün Buradayıq</h2>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-method">
+                        <h4>Ünvan</h4>
+                        <p>Simurq Plaza, 8-ci mərtəbə</p>
+                    </div>
+                    <div class="contact-method">
+                        <h4>E-mail</h4>
+                        <p>alicantravel7@gmail.com</p>
+                    </div>
+                    <div class="contact-method">
+                        <h4>Telefon</h4>
+                        <p>+994 77 722 60 00</p>
+                    </div>
+                </div>
+                <div style="background: var(--card-bg); padding: 50px; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 4px;">
+                    <h3 style="font-family: 'Playfair Display'; font-size: 30px; margin-bottom: 20px; color: #fff;">7/24 Rezervasiya</h3>
+                    <p style="margin-bottom: 35px; color: #bbb; line-height: 1.8;">Sualınız yaranarsa və ya fərdi tur planlamaq istəyirsinizsə, WhatsApp vasitəsilə dərhal əlaqə saxlayın.</p>
+                    <a href="https://wa.me/994777226000" style="display:inline-block; padding: 20px 50px; background: var(--gold); color: #000; text-decoration: none; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; border-radius: 2px;">VİP DƏSTƏK</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="logo">ALICAN TRAVEL</div>
+        <p style="margin-top: 25px; color: #555; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;">DESIGNED FOR EXCELLENCE &copy; 2026</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Bütün səhifələri gizlət
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            // Seçilən səhifəni göstər
+            const activePage = document.getElementById(pageId);
+            activePage.classList.add('active');
+            
+            // Səhifənin yuxarısına qayıt
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
